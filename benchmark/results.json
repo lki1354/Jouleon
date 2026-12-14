@@ -1,0 +1,2525 @@
+{
+  "environment": {
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "cores": 4,
+    "os": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "versions": {
+      "jouleon": "2.16.0",
+      "ngspice": "42",
+      "openmodelica": "v1.28.0-dev.beta.1.19+ge970447.cmake",
+      "julia-mtk": "Julia 1.13.4, MTK 10.32.1, OrdinaryDiffEq 6.111.0"
+    },
+    "rel_tol": 1e-06,
+    "abs_tol": 1e-09,
+    "repeat": 5
+  },
+  "cases": [
+    {
+      "id": "cauer-thermal",
+      "description": "Thermal Cauer ladder as its electrical analogue (V = degC, A = W, Ohm = K/W, F = J/K): a 50 W power step into the junction node, four RC stages (tau from 0.5 ms to 5 s, stiff) to a 40 degC ambient. Reference: exact solution of the linear ODE C dT/dt = -G T + b by eigen-decomposition (NumPy), written from the ladder equations, not from any simulator.",
+      "purpose": "accuracy",
+      "size": 10,
+      "reference": "analytic",
+      "tolerance": 0.001,
+      "probes": [
+        "t_j",
+        "t_case"
+      ],
+      "tools": {
+        "jouleon": {
+          "version": "2.16.0",
+          "error": null,
+          "errors": {
+            "t_j": 2.4225387950494798e-06,
+            "t_case": 7.779545875661658e-09
+          },
+          "timings": {
+            "total_wall_s": 0.010203541999999288,
+            "solve_s": 0.0076546
+          },
+          "stats": {
+            "steps_accepted": 10019,
+            "steps_rejected": 3,
+            "points": 10020,
+            "factorizations": 12,
+            "linear_solves": 10230,
+            "matrix_dim": 6,
+            "nnz_lu": 36,
+            "steps_sdirk": 41
+          }
+        },
+        "ngspice": {
+          "version": "42",
+          "error": null,
+          "errors": {
+            "t_j": 5.219613713439325e-06,
+            "t_case": 2.972704136928646e-08
+          },
+          "timings": {
+            "total_wall_s": 0.04681672299989259,
+            "solve_s": 0.029
+          },
+          "stats": {
+            "time_points": 10023,
+            "newton_iterations": 20044
+          }
+        },
+        "openmodelica": {
+          "version": "v1.28.0-dev.beta.1.19+ge970447.cmake",
+          "error": null,
+          "errors": {
+            "t_j": 4.05702648013108e-08,
+            "t_case": 3.1511199161879605e-11
+          },
+          "timings": {
+            "build_s": 3.349064308000038,
+            "total_wall_s": 3.3647853140000734,
+            "run_wall_s": 0.01572100600003523,
+            "solve_s": 0.004259
+          },
+          "stats": {
+            "steps": 10064,
+            "rhs_evaluations": 10083,
+            "jacobian_evaluations": 16
+          }
+        },
+        "julia-mtk": {
+          "version": "Julia 1.13.4, MTK 10.32.1, OrdinaryDiffEq 6.111.0",
+          "error": null,
+          "errors": {
+            "t_j": 2.2070123005278022e-12,
+            "t_case": 1.8416831771992754e-14
+          },
+          "timings": {
+            "total_wall_s": 60.28822432100003,
+            "load_s": 17.870593070983887,
+            "build_s": 10.105596447,
+            "setup_s": 12.436548795,
+            "first_solve_s": 17.100084688,
+            "solve_s": 0.020950077
+          },
+          "stats": {
+            "states": 4,
+            "steps": 10007,
+            "rejected": 3
+          }
+        }
+      },
+      "checkpoints": [
+        {
+          "probe": "t_j",
+          "t_s": 0.04,
+          "reference": 49.877456878233396,
+          "allowed_abs": 0.08527753098753717,
+          "values": {
+            "jouleon": 49.87766346636056,
+            "ngspice": 49.87756505,
+            "openmodelica": 49.87745752094686,
+            "julia-mtk": 49.87745687820792
+          }
+        },
+        {
+          "probe": "t_j",
+          "t_s": 2.5,
+          "reference": 71.93265549830492,
+          "allowed_abs": 0.08527753098753717,
+          "values": {
+            "jouleon": 71.93265554386892,
+            "ngspice": 71.93265545,
+            "openmodelica": 71.93265549830544,
+            "julia-mtk": 71.93265549830559
+          }
+        },
+        {
+          "probe": "t_j",
+          "t_s": 5.0,
+          "reference": 78.44946133197595,
+          "allowed_abs": 0.08527753098753717,
+          "values": {
+            "jouleon": 78.44946135943374,
+            "ngspice": 78.4494613,
+            "openmodelica": 78.44946133197531,
+            "julia-mtk": 78.44946133197578
+          }
+        },
+        {
+          "probe": "t_j",
+          "t_s": 10.0,
+          "reference": 85.27753098753716,
+          "allowed_abs": 0.08527753098753717,
+          "values": {
+            "jouleon": 85.27753101004137,
+            "ngspice": 85.277531,
+            "openmodelica": 85.27753098753577,
+            "julia-mtk": 85.27753098753765
+          }
+        },
+        {
+          "probe": "t_case",
+          "t_s": 0.32,
+          "reference": 40.49844412996589,
+          "allowed_abs": 0.060572421410713215,
+          "values": {
+            "jouleon": 40.49844365873996,
+            "ngspice": 40.49844425,
+            "openmodelica": 40.49844412996558,
+            "julia-mtk": 40.49844412996596
+          }
+        },
+        {
+          "probe": "t_case",
+          "t_s": 2.5,
+          "reference": 48.06415426835285,
+          "allowed_abs": 0.060572421410713215,
+          "values": {
+            "jouleon": 48.064154285675535,
+            "ngspice": 48.064154200000004,
+            "openmodelica": 48.06415426835331,
+            "julia-mtk": 48.06415426835339
+          }
+        },
+        {
+          "probe": "t_case",
+          "t_s": 5.0,
+          "reference": 54.17072533766122,
+          "allowed_abs": 0.060572421410713215,
+          "values": {
+            "jouleon": 54.17072536339469,
+            "ngspice": 54.1707253,
+            "openmodelica": 54.17072533766063,
+            "julia-mtk": 54.170725337661075
+          }
+        },
+        {
+          "probe": "t_case",
+          "t_s": 10.0,
+          "reference": 60.57242141071321,
+          "allowed_abs": 0.060572421410713215,
+          "values": {
+            "jouleon": 60.57242143181472,
+            "ngspice": 60.5724214,
+            "openmodelica": 60.57242141071204,
+            "julia-mtk": 60.57242141071364
+          }
+        }
+      ],
+      "checks": []
+    },
+    {
+      "id": "diode-buck",
+      "description": "Asynchronous (diode) buck start-up, 48 V to about 11.4 V: one PWM switch (200 kHz, D = 0.25, R_on = 10 mOhm, R_off = 1 MOhm), freewheeling Schottky-like diode (piecewise linear: V_F0 = 0.5 V, R_on = 10 mOhm, R_off = 1 MOhm), L = 22 uH, C = 100 uF, R_load = 0.6 Ohm, all states zero at t = 0. Same stage as sync-buck with the low-side switch replaced by a diode, so the kernel's diode events (turn-on at v_ak > V_F0, turn-off at i < 0) are exercised 400 times. No closed form for the start-up: reference is the median of the other simulators (consensus); the steady state is checked against closed forms.",
+      "purpose": "accuracy",
+      "size": 6,
+      "reference": "consensus",
+      "tolerance": 0.01,
+      "probes": [
+        "v_out",
+        "i_l"
+      ],
+      "tools": {
+        "jouleon": {
+          "version": "2.16.0",
+          "error": null,
+          "errors": {
+            "v_out": 1.5762069147289317e-05,
+            "i_l": 1.5911194916589014e-05
+          },
+          "timings": {
+            "total_wall_s": 0.02469812800006821,
+            "solve_s": 0.018980532
+          },
+          "stats": {
+            "steps_accepted": 20421,
+            "steps_rejected": 1,
+            "points": 21221,
+            "factorizations": 30,
+            "linear_solves": 23224,
+            "matrix_dim": 7,
+            "nnz_lu": 49,
+            "steps_sdirk": 0
+          }
+        },
+        "ngspice": {
+          "version": "42",
+          "error": null,
+          "errors": {
+            "v_out": 3.158659029805935e-05,
+            "i_l": 3.1840243534217884e-05
+          },
+          "timings": {
+            "total_wall_s": 0.17038186700006008,
+            "solve_s": 0.135
+          },
+          "stats": {
+            "time_points": 31921,
+            "newton_iterations": 65441
+          }
+        },
+        "openmodelica": {
+          "version": "v1.28.0-dev.beta.1.19+ge970447.cmake",
+          "error": null,
+          "errors": {
+            "v_out": 1.582448561769785e-05,
+            "i_l": 1.59290694753397e-05
+          },
+          "timings": {
+            "build_s": 2.716202102000011,
+            "total_wall_s": 2.8921209110000063,
+            "run_wall_s": 0.17591880899999524,
+            "solve_s": 0.0892757
+          },
+          "stats": {
+            "steps": 29992,
+            "rhs_evaluations": 31474,
+            "jacobian_evaluations": 10810
+          }
+        },
+        "julia-mtk": {
+          "version": "",
+          "error": "julia --project=/home/runner/work/Jouleon/Jouleon/benchmarks/xsim/julia case.jl exited 1\n\nERROR: LoadError: solve failed: Unstable\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] top-level scope\n   @ ~/work/Jouleon/Jouleon/xsim-results/work/diode-buck/julia-mtk/case.jl:38\n [3] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [4] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [5] _start()\n   @ Base ./client.jl:577\nin expression starting at /home/runner/work/Jouleon/Jouleon/xsim-results/work/diode-buck/julia-mtk/case.jl:38\n",
+          "errors": {},
+          "timings": {},
+          "stats": {}
+        }
+      },
+      "checkpoints": [
+        {
+          "probe": "v_out",
+          "t_s": 0.00013475,
+          "reference": 13.97111287863318,
+          "allowed_abs": 0.1436443344991312,
+          "values": {
+            "jouleon": 13.971118996921167,
+            "ngspice": 13.971111754879999,
+            "openmodelica": 13.97111287863318
+          }
+        },
+        {
+          "probe": "v_out",
+          "t_s": 0.0005,
+          "reference": 11.59940150726458,
+          "allowed_abs": 0.1436443344991312,
+          "values": {
+            "jouleon": 11.599401932769723,
+            "ngspice": 11.5993959,
+            "openmodelica": 11.59940150726458
+          }
+        },
+        {
+          "probe": "v_out",
+          "t_s": 0.001,
+          "reference": 11.427989022616607,
+          "allowed_abs": 0.1436443344991312,
+          "values": {
+            "jouleon": 11.427989022616607,
+            "ngspice": 11.4276047,
+            "openmodelica": 11.42798922331576
+          }
+        },
+        {
+          "probe": "v_out",
+          "t_s": 0.002,
+          "reference": 11.430051231085372,
+          "allowed_abs": 0.1436443344991312,
+          "values": {
+            "jouleon": 11.430051231085372,
+            "ngspice": 11.4297345,
+            "openmodelica": 11.43005148093198
+          }
+        },
+        {
+          "probe": "i_l",
+          "t_s": 0.000232,
+          "reference": 17.44236429158465,
+          "allowed_abs": 0.3049947134607221,
+          "values": {
+            "jouleon": 17.44235604708131,
+            "ngspice": 17.44256567296,
+            "openmodelica": 17.44236429158465
+          }
+        },
+        {
+          "probe": "i_l",
+          "t_s": 0.0005,
+          "reference": 18.13986756857209,
+          "allowed_abs": 0.3049947134607221,
+          "values": {
+            "jouleon": 18.13986901552362,
+            "ngspice": 18.1397506,
+            "openmodelica": 18.13986756857209
+          }
+        },
+        {
+          "probe": "i_l",
+          "t_s": 0.001,
+          "reference": 18.02455476710107,
+          "allowed_abs": 0.3049947134607221,
+          "values": {
+            "jouleon": 18.024555019430988,
+            "ngspice": 18.0239626,
+            "openmodelica": 18.02455476710107
+          }
+        },
+        {
+          "probe": "i_l",
+          "t_s": 0.002,
+          "reference": 18.02401246414282,
+          "allowed_abs": 0.3049947134607221,
+          "values": {
+            "jouleon": 18.024012497759987,
+            "ngspice": 18.0237212,
+            "openmodelica": 18.02401246414282
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "V_out average in steady state",
+          "probe": "v_out",
+          "kind": "mean",
+          "t_from": 0.0015,
+          "t_to": 0.002,
+          "expected": 11.434426229508198,
+          "tol_abs": 0.02,
+          "source": "Continuous conduction (I_L = 19 A >> dI/2 = 1 A). Averaged switch node: V_sw = D (V_in - I_L R_sw) - (1 - D) (V_F0 + I_L R_d) (diode carries I_L while the switch is off), V_out = V_sw (ideal L), I_L = V_out/R_load -> V_out = (D V_in - (1 - D) V_F0) / (1 + (D R_sw + (1 - D) R_d)/R_load) = (12 - 0.375) / 1.016667 V. Start-up transient decays with alpha = 1/(2 R_load C) = 8333 1/s (e^-12 after 1.5 ms); tol covers the sampled output ripple dV = dI/(8 f C) = 13 mV.",
+          "values": {
+            "jouleon": 11.43442281255237,
+            "ngspice": 11.434043231024202,
+            "openmodelica": 11.434423011820105
+          }
+        },
+        {
+          "name": "Peak-to-peak inductor ripple in steady state",
+          "probe": "i_l",
+          "kind": "peak_to_peak",
+          "t_from": 0.0015,
+          "t_to": 0.002,
+          "expected": 2.0668,
+          "tol_abs": 0.05,
+          "source": "dI_L = (V_in - V_out - I_L R_sw) D T / L = (48 - 11.4344 - 0.1906) * 0.25 * 5e-6 / 22e-6 = 2.0668 A, equal to the falling slope (V_out + V_F0 + I_L R_d) (1 - D) T / L = 2.0668 A (volt-second balance). The 0.25 us grid hits valley (t = kT) and peak (t = kT + D T) of every period, so the sampled peak-to-peak equals dI_L.",
+          "values": {
+            "jouleon": 2.0671884039671937,
+            "ngspice": 2.0674262999998803,
+            "openmodelica": 2.067188850424902
+          }
+        }
+      ]
+    },
+    {
+      "id": "flyback",
+      "description": "Flyback converter with a two-winding transformer start-up, 48 V to about 15.4 V: winding 1 (N1 = 20, magnetizing inductance L_m = 100 uH, leakage 100 nH) from the input to the switch node, winding 2 (N2 = 10, leakage 25 nH = n^2 * 100 nH) with its dotted terminal at ground and its other end through a diode (V_F0 = 0.5 V, r_on = 20 mOhm) to C = 47 uF and R_load = 4 Ohm; PWM switch to ground (100 kHz, D = 0.4, R_on = 20 mOhm, R_off = 1 MOhm); RC snubber 20 Ohm + 1 nF across the switch for the leakage energy. Transformer in the kernel's T model; all states zero at t = 0. No closed form for the start-up: reference is the median of the other simulators (consensus); the steady state is checked against closed forms. The Jouleon kernel takes the transformer through the SPICE import (K coupling), see README.",
+      "purpose": "accuracy",
+      "size": 9,
+      "reference": "consensus",
+      "tolerance": 0.01,
+      "probes": [
+        "v_out"
+      ],
+      "tools": {
+        "jouleon": {
+          "version": "2.16.0",
+          "error": null,
+          "errors": {
+            "v_out": 4.203482897695234e-05
+          },
+          "timings": {
+            "total_wall_s": 0.13997689000007085,
+            "solve_s": 0.132045387
+          },
+          "stats": {
+            "steps_accepted": 122070,
+            "steps_rejected": 3716,
+            "points": 123013,
+            "factorizations": 2917,
+            "linear_solves": 134682,
+            "matrix_dim": 12,
+            "nnz_lu": 41,
+            "steps_sdirk": 0
+          }
+        },
+        "ngspice": {
+          "version": "42",
+          "error": null,
+          "errors": {
+            "v_out": 2.949809976184897e-05
+          },
+          "timings": {
+            "total_wall_s": 0.4348630460000322,
+            "solve_s": 0.389
+          },
+          "stats": {
+            "time_points": 92942,
+            "newton_iterations": 191653
+          }
+        },
+        "openmodelica": {
+          "version": "v1.28.0-dev.beta.1.19+ge970447.cmake",
+          "error": null,
+          "errors": {
+            "v_out": 7.146067990685423e-05
+          },
+          "timings": {
+            "build_s": 2.744721819999995,
+            "total_wall_s": 3.6261454990000175,
+            "run_wall_s": 0.8814236790000223,
+            "solve_s": 0.515846
+          },
+          "stats": {
+            "steps": 123286,
+            "rhs_evaluations": 150934,
+            "jacobian_evaluations": 24470
+          }
+        },
+        "julia-mtk": {
+          "version": "",
+          "error": "julia --project=/home/runner/work/Jouleon/Jouleon/benchmarks/xsim/julia case.jl exited 1\n\nERROR: LoadError: solve failed: Unstable\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] top-level scope\n   @ ~/work/Jouleon/Jouleon/xsim-results/work/flyback/julia-mtk/case.jl:45\n [3] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [4] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [5] _start()\n   @ Base ./client.jl:577\nin expression starting at /home/runner/work/Jouleon/Jouleon/xsim-results/work/flyback/julia-mtk/case.jl:45\n",
+          "errors": {},
+          "timings": {},
+          "stats": {}
+        }
+      },
+      "checkpoints": [
+        {
+          "probe": "v_out",
+          "t_s": 0.00018449999999999999,
+          "reference": 23.854857539814432,
+          "allowed_abs": 0.243187374,
+          "values": {
+            "jouleon": 23.85523902858705,
+            "ngspice": 23.854857539814432,
+            "openmodelica": 23.854845927029277
+          }
+        },
+        {
+          "probe": "v_out",
+          "t_s": 0.00075,
+          "reference": 14.54463551990089,
+          "allowed_abs": 0.243187374,
+          "values": {
+            "jouleon": 14.544458572190814,
+            "ngspice": 14.544782,
+            "openmodelica": 14.54463551990089
+          }
+        },
+        {
+          "probe": "v_out",
+          "t_s": 0.0015,
+          "reference": 15.335376493835232,
+          "allowed_abs": 0.243187374,
+          "values": {
+            "jouleon": 15.335376493835232,
+            "ngspice": 15.3354879,
+            "openmodelica": 15.33530242243142
+          }
+        },
+        {
+          "probe": "v_out",
+          "t_s": 0.003,
+          "reference": 15.4201648,
+          "allowed_abs": 0.243187374,
+          "values": {
+            "jouleon": 15.42010678806993,
+            "ngspice": 15.4201648,
+            "openmodelica": 15.42023936538456
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "V_out average in steady state",
+          "probe": "v_out",
+          "kind": "mean",
+          "t_from": 0.0025,
+          "t_to": 0.003,
+          "expected": 15.3508,
+          "tol_abs": 0.1,
+          "source": "CCM flyback, n = N2/N1 = 0.5. Switch on: v_m = V_in - r_sw I_m (I_m = magnetizing current referred to winding 1); off: the secondary conducts I_m/n and v_m = -(V_out + V_F0 + r_d I_m/n)/n. Volt-second balance D (V_in - r_sw I_m) = (1 - D)(V_out + V_F0 + r_d I_m/n)/n; charge balance V_out/R = (1 - D) I_m/n -> I_m = n V_out / (R (1 - D)) = 3.20 A (ripple 1.92 pk-pk, so CCM). Solve: V_out = (D V_in - (1 - D) V_F0/n) / ((1 - D)/n + D r_sw n/(R (1 - D)) + r_d/(n R)) = 18.6 / 1.211667 = 15.351 V (ideal: n D/(1 - D) V_in = 16 V). The formula leaves out the commutation of the current from the primary to the secondary leakage inductance and second-order ripple terms. All three simulators give 15.2815 V, 0.07 V (0.45 %) below it; with the leakage inductances reduced to a tenth ngspice gives 15.329 V (the snubber changes it by less than 1 mV), so about 0.05 V of the gap is the leakage commutation. tol 0.1 V = 0.65 %. Start-up transient decays with alpha = 1/(2 R C) = 2660 1/s (e^-6.6 after 2.5 ms).",
+          "values": {
+            "jouleon": 15.281407091962516,
+            "ngspice": 15.281468761982888,
+            "openmodelica": 15.281345595226263
+          }
+        },
+        {
+          "name": "Peak-to-peak output ripple in steady state",
+          "probe": "v_out",
+          "kind": "peak_to_peak",
+          "t_from": 0.0025,
+          "t_to": 0.003,
+          "expected": 0.3266,
+          "tol_abs": 0.03,
+          "source": "The output capacitor is discharged by I_out = V_out/R = 3.838 A while the switch is on (D T = 4 us) and recharged by the diode current (6.7 A mean over the off-time > I_out, so the capacitor current never changes sign inside the off-time): dV = I_out D T / C = 3.838 A * 4 us / 47 uF = 0.3266 V. The 0.5 us grid hits the minimum (switch turn-off, kT + 4 us) and the maximum (kT) of every period; tol 0.03 V covers the start-up residue, the commutation interval and the sampled edge.",
+          "values": {
+            "jouleon": 0.32988792978415304,
+            "ngspice": 0.3298835999999987,
+            "openmodelica": 0.3300693104374002
+          }
+        }
+      ]
+    },
+    {
+      "id": "igbt-half-bridge",
+      "description": "Two IGBT half-bridge legs from a 48 V bus with a 24 V mid-point (ideal sources), each with its own R-L load (2 Ohm, 500 uH) to the mid-point; every leg has two IGBTs (piecewise linear: V_CE0 = 1 V, r_on = 30 mOhm, forward conduction only, R_off = 1 MOhm) with antiparallel diodes (V_F0 = 0.8 V, r_on = 20 mOhm), 20 kHz, dead time 2 us at every turn-on, complementary low side. Leg A: D = 0.75, phase 0.1 (load current positive: high-side IGBT and low-side diode conduct, the low-side gate window wraps around the period start); leg B: D = 0.3, phase 0.25 (current negative: low-side IGBT and high-side diode conduct). Exercises IGBT gating, diode freewheeling, dead time and phase; all states zero at t = 0. Reference: consensus of the simulators for the waveforms, closed forms for the steady state.",
+      "purpose": "accuracy",
+      "size": 14,
+      "reference": "consensus",
+      "tolerance": 0.01,
+      "probes": [
+        "i_a",
+        "i_b"
+      ],
+      "tools": {
+        "jouleon": {
+          "version": "2.16.0",
+          "error": null,
+          "errors": {
+            "i_a": 2.8269548436708683e-06,
+            "i_b": 5.5534735716118214e-06
+          },
+          "timings": {
+            "total_wall_s": 0.011868037999875014,
+            "solve_s": 0.008574237
+          },
+          "stats": {
+            "steps_accepted": 4033,
+            "steps_rejected": 42,
+            "points": 4200,
+            "factorizations": 170,
+            "linear_solves": 5444,
+            "matrix_dim": 18,
+            "nnz_lu": 82,
+            "steps_sdirk": 0
+          }
+        },
+        "ngspice": {
+          "version": "42",
+          "error": null,
+          "errors": {
+            "i_a": 5.136067806158566e-06,
+            "i_b": 9.7977696167529e-06
+          },
+          "timings": {
+            "total_wall_s": 0.09935302099984256,
+            "solve_s": 0.085
+          },
+          "stats": {
+            "time_points": 8480,
+            "newton_iterations": 17297
+          }
+        },
+        "openmodelica": {
+          "version": "v1.28.0-dev.beta.1.19+ge970447.cmake",
+          "error": null,
+          "errors": {
+            "i_a": 2.3091189490940677e-06,
+            "i_b": 4.6290524320894845e-06
+          },
+          "timings": {
+            "build_s": 3.045491781999999,
+            "total_wall_s": 3.219246867000038,
+            "run_wall_s": 0.1737550850000389,
+            "solve_s": 0.0890812
+          },
+          "stats": {
+            "steps": 8206,
+            "rhs_evaluations": 8976,
+            "jacobian_evaluations": 4424
+          }
+        },
+        "julia-mtk": {
+          "version": "",
+          "error": "julia --project=/home/runner/work/Jouleon/Jouleon/benchmarks/xsim/julia case.jl exited 1\n\nERROR: LoadError: solve failed: Unstable\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] top-level scope\n   @ ~/work/Jouleon/Jouleon/xsim-results/work/igbt-half-bridge/julia-mtk/case.jl:49\n [3] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [4] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [5] _start()\n   @ Base ./client.jl:577\nin expression starting at /home/runner/work/Jouleon/Jouleon/xsim-results/work/igbt-half-bridge/julia-mtk/case.jl:49\n",
+          "errors": {},
+          "timings": {},
+          "stats": {}
+        }
+      },
+      "checkpoints": [
+        {
+          "probe": "i_a",
+          "t_s": 9.999999999999999e-06,
+          "reference": 0.020748937388020024,
+          "allowed_abs": 0.049908864519629684,
+          "values": {
+            "jouleon": 0.020752153775215,
+            "ngspice": 0.020733730190498623,
+            "openmodelica": 0.020748937388020024
+          }
+        },
+        {
+          "probe": "i_a",
+          "t_s": 0.0005,
+          "reference": 3.917538189904679,
+          "allowed_abs": 0.049908864519629684,
+          "values": {
+            "jouleon": 3.917540074115634,
+            "ngspice": 3.9175335899999997,
+            "openmodelica": 3.917538189904679
+          }
+        },
+        {
+          "probe": "i_a",
+          "t_s": 0.001,
+          "reference": 4.403127621183335,
+          "allowed_abs": 0.049908864519629684,
+          "values": {
+            "jouleon": 4.403127621183335,
+            "ngspice": 4.403132405,
+            "openmodelica": 4.403125296646127
+          }
+        },
+        {
+          "probe": "i_a",
+          "t_s": 0.002,
+          "reference": 4.475509779219461,
+          "allowed_abs": 0.049908864519629684,
+          "values": {
+            "jouleon": 4.475512304762976,
+            "ngspice": 4.47550456,
+            "openmodelica": 4.475509779219461
+          }
+        },
+        {
+          "probe": "i_b",
+          "t_s": 2.4e-05,
+          "reference": 0.020533335909039,
+          "allowed_abs": 0.03858286142639341,
+          "values": {
+            "jouleon": 0.020536722164481328,
+            "ngspice": 0.020500950152745875,
+            "openmodelica": 0.020533335909039
+          }
+        },
+        {
+          "probe": "i_b",
+          "t_s": 0.0005,
+          "reference": -3.0454299299429395,
+          "allowed_abs": 0.03858286142639341,
+          "values": {
+            "jouleon": -3.0454299299429395,
+            "ngspice": -3.0454453399999997,
+            "openmodelica": -3.045429035382605
+          }
+        },
+        {
+          "probe": "i_b",
+          "t_s": 0.001,
+          "reference": -3.414483251885612,
+          "allowed_abs": 0.03858286142639341,
+          "values": {
+            "jouleon": -3.414483251885612,
+            "ngspice": -3.4144977,
+            "openmodelica": -3.414482048460922
+          }
+        },
+        {
+          "probe": "i_b",
+          "t_s": 0.002,
+          "reference": -3.469525996941619,
+          "allowed_abs": 0.03858286142639341,
+          "values": {
+            "jouleon": -3.469527340400995,
+            "ngspice": -3.46952247,
+            "openmodelica": -3.469525996941619
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "Leg A mean load current",
+          "probe": "i_a",
+          "kind": "mean",
+          "t_from": 0.0016,
+          "t_to": 0.002,
+          "expected": 4.5079,
+          "tol_abs": 0.02,
+          "source": "With i_L > 0 always (ripple 0.98 A pk-pk vs mean 4.5 A) only S1 and D2 conduct. S1 (gate on in [phase T + t_dead, phase T + D T)) conducts D_eff = (D T - t_dead)/T = (37.5 - 2)/50 = 0.71 of the period, D2 carries the current the rest, dead times included. Mean node voltage relative to the mid-point equals R I (L averages out): D_eff (24 - V_CE0 - r_ce I) + (1 - D_eff)(-24 - V_F0 - r_d I) = R I -> I = [0.71 * 23 - 0.29 * 24.8] / (2 + 0.71 * 0.03 + 0.29 * 0.02) = 4.5079 A. Without the dead time (D_eff = 0.75) it would be 4.97 A. The R-L start-up (tau = 250 us) has decayed to e^-6.4 at 1.6 ms (mean error 4 mA).",
+          "values": {
+            "jouleon": 4.504659682013932,
+            "ngspice": 4.5046452766190646,
+            "openmodelica": 4.5046572318980305
+          }
+        },
+        {
+          "name": "Leg A peak-to-peak ripple",
+          "probe": "i_a",
+          "kind": "peak_to_peak",
+          "t_from": 0.0016,
+          "t_to": 0.002,
+          "expected": 0.9833,
+          "tol_abs": 0.03,
+          "source": "The current rises while S1 conducts: dI = (24 - V_CE0 - r_ce I - R I) D_eff T / L = (23 - 0.135 - 9.016) V * 35.5 us / 500 uH = 0.983 A, and falls by the same amount in the remaining 14.5 us ((24 + V_F0 + r_d I + R I) = 33.9 V). The 0.5 us grid hits valley (S1 turn-on, 7 us + kT) and peak (S1 turn-off, 42.5 us + kT).",
+          "values": {
+            "jouleon": 0.987553913854593,
+            "ngspice": 0.9875516199999996,
+            "openmodelica": 0.9875537166327923
+          }
+        },
+        {
+          "name": "Leg B mean load current",
+          "probe": "i_b",
+          "kind": "mean",
+          "t_from": 0.0016,
+          "t_to": 0.002,
+          "expected": -3.3297,
+          "tol_abs": 0.02,
+          "source": "Mirror image: with i_L < 0 only S2 and D1 conduct. S2 (complementary, gate on in [phase T + D T + t_dead, phase T + T), a window that wraps around the period start) conducts D_eff = (T - D T - t_dead)/T = (50 - 15 - 2)/50 = 0.66, D1 the rest. With I = -i_L: D_eff (V_CE0 + r_ce I - 24) + (1 - D_eff)(24 + V_F0 + r_d I) = -R I -> I = [0.66 * 23 - 0.34 * 24.8] / (2 + 0.66 * 0.03 + 0.34 * 0.02) = 3.3297 A. The start-up has decayed as for leg A.",
+          "values": {
+            "jouleon": -3.3274334013406777,
+            "ngspice": -3.3274278418388468,
+            "openmodelica": -3.3274320512817224
+          }
+        },
+        {
+          "name": "Leg B peak-to-peak ripple",
+          "probe": "i_b",
+          "kind": "peak_to_peak",
+          "t_from": 0.0016,
+          "t_to": 0.002,
+          "expected": 1.0719,
+          "tol_abs": 0.03,
+          "source": "|i| rises while S2 conducts: dI = (24 - V_CE0 - r_ce I - R I) D_eff T / L = (23 - 0.1 - 6.66) V * 33 us / 500 uH = 1.072 A, and falls by the same amount through D1 in the remaining 17 us ((24 + V_F0 + r_d I + R I) = 31.5 V). Valley and peak at the S2 edges (29.5 us and 12.5 us + kT) lie on the 0.5 us grid.",
+          "values": {
+            "jouleon": 1.0742995133930693,
+            "ngspice": 1.0742957099999866,
+            "openmodelica": 1.0742992831645908
+          }
+        }
+      ]
+    },
+    {
+      "id": "rc-ladder-10",
+      "description": "Scaling benchmark: RC ladder with N sections (R = 10 Ohm, C = 1 uF each) driven by a 1 V step; 2N + 1 elements, N + 1 nodes. Same 1000 steps (t_stop = 1 ms, dt_max = 1 us) for every N, so the run time shows how the solver scales with the circuit size; N = 10 000 (20 001 elements) is a heavy case, run only when named (--cases rc-ladder-10000) or with --heavy. Reference: exact eigen-decomposition of the ladder (the step reaches only about 10 sections in 1 ms, so a ladder cut at 240 sections is the same to 1e-15).",
+      "purpose": "performance",
+      "size": 21,
+      "reference": "analytic",
+      "tolerance": 0.001,
+      "probes": [
+        "v_1",
+        "v_5",
+        "v_10"
+      ],
+      "tools": {
+        "jouleon": {
+          "version": "2.16.0",
+          "error": null,
+          "errors": {
+            "v_1": 6.571113575700055e-07,
+            "v_5": 8.883558720180829e-07,
+            "v_10": 1.0199540418334178e-06
+          },
+          "timings": {
+            "total_wall_s": 0.004029624000168042,
+            "solve_s": 0.002018817
+          },
+          "stats": {
+            "steps_accepted": 1057,
+            "steps_rejected": 7,
+            "points": 1058,
+            "factorizations": 12,
+            "linear_solves": 1737,
+            "matrix_dim": 12,
+            "nnz_lu": 45,
+            "steps_sdirk": 134
+          }
+        },
+        "ngspice": {
+          "version": "42",
+          "error": null,
+          "errors": {
+            "v_1": 1.3223428560842206e-05,
+            "v_5": 4.627645727601956e-06,
+            "v_10": 2.7026244135833585e-06
+          },
+          "timings": {
+            "total_wall_s": 0.011921591000145781,
+            "solve_s": 0.004
+          },
+          "stats": {
+            "time_points": 1126,
+            "newton_iterations": 2250
+          }
+        },
+        "openmodelica": {
+          "version": "v1.28.0-dev.beta.1.19+ge970447.cmake",
+          "error": null,
+          "errors": {
+            "v_1": 1.9062878615622873e-06,
+            "v_5": 4.155858800759467e-08,
+            "v_10": 3.839588260907181e-10
+          },
+          "timings": {
+            "build_s": 2.740682938000191,
+            "total_wall_s": 2.75090666400024,
+            "run_wall_s": 0.010223726000049282,
+            "solve_s": 0.000621123
+          },
+          "stats": {
+            "steps": 1041,
+            "rhs_evaluations": 1063,
+            "jacobian_evaluations": 14
+          }
+        },
+        "julia-mtk": {
+          "version": "Julia 1.13.4, MTK 10.32.1, OrdinaryDiffEq 6.111.0",
+          "error": null,
+          "errors": {
+            "v_1": 6.336749214259354e-10,
+            "v_5": 1.3924711705074168e-11,
+            "v_10": 1.0633631341822774e-13
+          },
+          "timings": {
+            "total_wall_s": 79.85366644200008,
+            "load_s": 17.657203912734985,
+            "build_s": 9.962736715,
+            "setup_s": 13.270465058,
+            "first_solve_s": 36.07547563,
+            "solve_s": 0.004133865
+          },
+          "stats": {
+            "states": 10,
+            "steps": 1006,
+            "rejected": 2
+          }
+        }
+      },
+      "checkpoints": [
+        {
+          "probe": "v_1",
+          "t_s": 0.00011,
+          "reference": 0.8308935034335901,
+          "allowed_abs": 0.0009797107288666575,
+          "values": {
+            "jouleon": 0.8308941472126372,
+            "ngspice": 0.830894290092624,
+            "openmodelica": 0.8308935034588821,
+            "julia-mtk": 0.8308935034335956
+          }
+        },
+        {
+          "probe": "v_1",
+          "t_s": 0.00025,
+          "reference": 0.8903583146145811,
+          "allowed_abs": 0.0009797107288666575,
+          "values": {
+            "jouleon": 0.8903584760440966,
+            "ngspice": 0.890358434654976,
+            "openmodelica": 0.8903583146161124,
+            "julia-mtk": 0.8903583146145816
+          }
+        },
+        {
+          "probe": "v_1",
+          "t_s": 0.0005,
+          "reference": 0.9379986814419369,
+          "allowed_abs": 0.0009797107288666575,
+          "values": {
+            "jouleon": 0.9379987082812946,
+            "ngspice": 0.937998684553436,
+            "openmodelica": 0.9379986814420994,
+            "julia-mtk": 0.9379986814419355
+          }
+        },
+        {
+          "probe": "v_1",
+          "t_s": 0.001,
+          "reference": 0.9797107288666574,
+          "allowed_abs": 0.0009797107288666575,
+          "values": {
+            "jouleon": 0.9797107462625512,
+            "ngspice": 0.979710747,
+            "openmodelica": 0.9797107288667057,
+            "julia-mtk": 0.9797107288666559
+          }
+        },
+        {
+          "probe": "v_5",
+          "t_s": 0.00014000000000000001,
+          "reference": 0.3474300362189554,
+          "allowed_abs": 0.000907407413603121,
+          "values": {
+            "jouleon": 0.3474308423196596,
+            "ngspice": 0.34743056911686,
+            "openmodelica": 0.34743003623120433,
+            "julia-mtk": 0.3474300362189564
+          }
+        },
+        {
+          "probe": "v_5",
+          "t_s": 0.00025,
+          "reference": 0.5031742000094664,
+          "allowed_abs": 0.000907407413603121,
+          "values": {
+            "jouleon": 0.5031745374703737,
+            "ngspice": 0.503174350349136,
+            "openmodelica": 0.503174200012842,
+            "julia-mtk": 0.5031742000094654
+          }
+        },
+        {
+          "probe": "v_5",
+          "t_s": 0.0005,
+          "reference": 0.7170743554467116,
+          "allowed_abs": 0.000907407413603121,
+          "values": {
+            "jouleon": 0.7170744710822473,
+            "ngspice": 0.7170743636731881,
+            "openmodelica": 0.7170743554474154,
+            "julia-mtk": 0.7170743554467058
+          }
+        },
+        {
+          "probe": "v_5",
+          "t_s": 0.001,
+          "reference": 0.9074074136031209,
+          "allowed_abs": 0.000907407413603121,
+          "values": {
+            "jouleon": 0.9074074929906686,
+            "ngspice": 0.907407497,
+            "openmodelica": 0.9074074136033413,
+            "julia-mtk": 0.9074074136031146
+          }
+        },
+        {
+          "probe": "v_10",
+          "t_s": 0.000135,
+          "reference": 0.09052087991439006,
+          "allowed_abs": 0.0008642496646627943,
+          "values": {
+            "jouleon": 0.09051999841945144,
+            "ngspice": 0.09051971338288002,
+            "openmodelica": 0.09052087990288714,
+            "julia-mtk": 0.09052087991438834
+          }
+        },
+        {
+          "probe": "v_10",
+          "t_s": 0.00025,
+          "reference": 0.277860873953129,
+          "allowed_abs": 0.0008642496646627943,
+          "values": {
+            "jouleon": 0.2778606689657855,
+            "ngspice": 0.277860394629768,
+            "openmodelica": 0.277860873952175,
+            "julia-mtk": 0.27786087395312686
+          }
+        },
+        {
+          "probe": "v_10",
+          "t_s": 0.0005,
+          "reference": 0.5852459245325166,
+          "allowed_abs": 0.0008642496646627943,
+          "values": {
+            "jouleon": 0.5852460819416468,
+            "ngspice": 0.585245925293168,
+            "openmodelica": 0.5852459245334816,
+            "julia-mtk": 0.5852459245325087
+          }
+        },
+        {
+          "probe": "v_10",
+          "t_s": 0.001,
+          "reference": 0.8642496646627943,
+          "allowed_abs": 0.0008642496646627943,
+          "values": {
+            "jouleon": 0.8642497810518549,
+            "ngspice": 0.864249787,
+            "openmodelica": 0.8642496646631175,
+            "julia-mtk": 0.8642496646627855
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "v_5 at 0.5 ms",
+          "probe": "v_5",
+          "kind": "value",
+          "t": 0.0005,
+          "expected": 0.7170743554467116,
+          "tol_abs": 0.001,
+          "source": "Exact solution of C dv/dt = -T v/R + e_1 V/R (T = tridiag(-1, 2, -1), open end) by eigen-decomposition, v(t) = V (1 - exp(-T t/RC) 1) (references.rc_ladder; independent of every simulator). The step has diffused sqrt(t/RC) = 7 sections by 0.5 ms; for N >= 100 the far end is not reached, so the value is the same for every N from 100 up (N = 10 reflects at its open end). Tolerance 1e-3 V = the case tolerance on a 1 V step.",
+          "values": {
+            "jouleon": 0.7170744710822473,
+            "ngspice": 0.7170743636731881,
+            "openmodelica": 0.7170743554474154,
+            "julia-mtk": 0.7170743554467058
+          }
+        },
+        {
+          "name": "v_1 at t_stop",
+          "probe": "v_1",
+          "kind": "value",
+          "t": 0.001,
+          "expected": 0.9797107288666574,
+          "tol_abs": 0.001,
+          "source": "As above for the first node (v_1 = 0.9436 V at 1 ms for N >= 100): the source resistor R1 charges C1 and the rest of the ladder in parallel.",
+          "values": {
+            "jouleon": 0.9797107462625512,
+            "ngspice": 0.979710747,
+            "openmodelica": 0.9797107288667057,
+            "julia-mtk": 0.9797107288666559
+          }
+        }
+      ]
+    },
+    {
+      "id": "rc-ladder-100",
+      "description": "Scaling benchmark: RC ladder with N sections (R = 10 Ohm, C = 1 uF each) driven by a 1 V step; 2N + 1 elements, N + 1 nodes. Same 1000 steps (t_stop = 1 ms, dt_max = 1 us) for every N, so the run time shows how the solver scales with the circuit size; N = 10 000 (20 001 elements) is a heavy case, run only when named (--cases rc-ladder-10000) or with --heavy. Reference: exact eigen-decomposition of the ladder (the step reaches only about 10 sections in 1 ms, so a ladder cut at 240 sections is the same to 1e-15).",
+      "purpose": "performance",
+      "size": 201,
+      "reference": "analytic",
+      "tolerance": 0.001,
+      "probes": [
+        "v_1",
+        "v_5",
+        "v_10"
+      ],
+      "tools": {
+        "jouleon": {
+          "version": "2.16.0",
+          "error": null,
+          "errors": {
+            "v_1": 2.23445795273629e-07,
+            "v_5": 5.994356177405982e-07,
+            "v_10": 3.9817833994296985e-07
+          },
+          "timings": {
+            "total_wall_s": 0.018799208000018552,
+            "solve_s": 0.016127815
+          },
+          "stats": {
+            "steps_accepted": 1059,
+            "steps_rejected": 12,
+            "points": 1060,
+            "factorizations": 12,
+            "linear_solves": 1974,
+            "matrix_dim": 102,
+            "nnz_lu": 405,
+            "steps_sdirk": 180
+          }
+        },
+        "ngspice": {
+          "version": "42",
+          "error": null,
+          "errors": {
+            "v_1": 1.3729239658676722e-05,
+            "v_5": 6.294124751835239e-06,
+            "v_10": 3.162940036873047e-06
+          },
+          "timings": {
+            "total_wall_s": 0.026594231999979456,
+            "solve_s": 0.018
+          },
+          "stats": {
+            "time_points": 1125,
+            "newton_iterations": 2248
+          }
+        },
+        "openmodelica": {
+          "version": "v1.28.0-dev.beta.1.19+ge970447.cmake",
+          "error": null,
+          "errors": {
+            "v_1": 2.5962629835031614e-06,
+            "v_5": 1.0626178572725486e-07,
+            "v_10": 2.6850645996061248e-09
+          },
+          "timings": {
+            "build_s": 5.019582659999969,
+            "total_wall_s": 5.076907397000014,
+            "run_wall_s": 0.05732473700004448,
+            "solve_s": 0.00205147
+          },
+          "stats": {
+            "steps": 1027,
+            "rhs_evaluations": 1045,
+            "jacobian_evaluations": 15
+          }
+        },
+        "julia-mtk": {
+          "version": "Julia 1.13.4, MTK 10.32.1, OrdinaryDiffEq 6.111.0",
+          "error": null,
+          "errors": {
+            "v_1": 2.3273715549868784e-09,
+            "v_5": 6.218307650178568e-11,
+            "v_10": 2.4529671536392697e-13
+          },
+          "timings": {
+            "total_wall_s": 443.4213461060001,
+            "load_s": 17.774511098861694,
+            "build_s": 11.419944041,
+            "setup_s": 38.915502802,
+            "first_solve_s": 359.872995395,
+            "solve_s": 0.04611582
+          },
+          "stats": {
+            "states": 100,
+            "steps": 1003,
+            "rejected": 1
+          }
+        }
+      },
+      "checkpoints": [
+        {
+          "probe": "v_1",
+          "t_s": 0.00017,
+          "reference": 0.8636698275379265,
+          "allowed_abs": 0.0009436163366560551,
+          "values": {
+            "jouleon": 0.8636700383850293,
+            "ngspice": 0.86367011163492,
+            "openmodelica": 0.8636698275633377,
+            "julia-mtk": 0.8636698275379263
+          }
+        },
+        {
+          "probe": "v_1",
+          "t_s": 0.00025,
+          "reference": 0.8874452494596499,
+          "allowed_abs": 0.0009436163366560551,
+          "values": {
+            "jouleon": 0.8874453932752888,
+            "ngspice": 0.8874453715538401,
+            "openmodelica": 0.8874452494707364,
+            "julia-mtk": 0.88744524945965
+          }
+        },
+        {
+          "probe": "v_1",
+          "t_s": 0.0005,
+          "reference": 0.9203114676757729,
+          "allowed_abs": 0.0009436163366560551,
+          "values": {
+            "jouleon": 0.9203115052167995,
+            "ngspice": 0.9203114919598,
+            "openmodelica": 0.9203114676770512,
+            "julia-mtk": 0.9203114676757724
+          }
+        },
+        {
+          "probe": "v_1",
+          "t_s": 0.001,
+          "reference": 0.9436163366560552,
+          "allowed_abs": 0.0009436163366560551,
+          "values": {
+            "jouleon": 0.943616344374494,
+            "ngspice": 0.943616345,
+            "openmodelica": 0.9436163366561758,
+            "julia-mtk": 0.9436163366560546
+          }
+        },
+        {
+          "probe": "v_5",
+          "t_s": 0.0002,
+          "reference": 0.4290170245799766,
+          "allowed_abs": 0.0007236252412875821,
+          "values": {
+            "jouleon": 0.4290174583467201,
+            "ngspice": 0.42901732551466004,
+            "openmodelica": 0.4290170246433181,
+            "julia-mtk": 0.42901702457997615
+          }
+        },
+        {
+          "probe": "v_5",
+          "t_s": 0.00025,
+          "reference": 0.47931764748187944,
+          "allowed_abs": 0.0007236252412875821,
+          "values": {
+            "jouleon": 0.4793180352101524,
+            "ngspice": 0.47931790060921997,
+            "openmodelica": 0.4793176475172959,
+            "julia-mtk": 0.479317647481879
+          }
+        },
+        {
+          "probe": "v_5",
+          "t_s": 0.0005,
+          "reference": 0.6169648954184233,
+          "allowed_abs": 0.0007236252412875821,
+          "values": {
+            "jouleon": 0.6169650354384354,
+            "ngspice": 0.61696497755988,
+            "openmodelica": 0.6169648954232806,
+            "julia-mtk": 0.6169648954184187
+          }
+        },
+        {
+          "probe": "v_5",
+          "t_s": 0.001,
+          "reference": 0.7236252412875821,
+          "allowed_abs": 0.0007236252412875821,
+          "values": {
+            "jouleon": 0.7236252747330545,
+            "ngspice": 0.723625278,
+            "openmodelica": 0.7236252412881048,
+            "julia-mtk": 0.723625241287578
+          }
+        },
+        {
+          "probe": "v_10",
+          "t_s": 0.00016500000000000003,
+          "reference": 0.08250848398148825,
+          "allowed_abs": 0.00047945438869978306,
+          "values": {
+            "jouleon": 0.08250829307313567,
+            "ngspice": 0.08250789281053604,
+            "openmodelica": 0.08250848393962437,
+            "julia-mtk": 0.08250848398149126
+          }
+        },
+        {
+          "probe": "v_10",
+          "t_s": 0.00025,
+          "reference": 0.15764873970151372,
+          "allowed_abs": 0.00047945438869978306,
+          "values": {
+            "jouleon": 0.1576487007861259,
+            "ngspice": 0.15764851486412,
+            "openmodelica": 0.157648739703053,
+            "julia-mtk": 0.15764873970151602
+          }
+        },
+        {
+          "probe": "v_10",
+          "t_s": 0.0005,
+          "reference": 0.31731122019042735,
+          "allowed_abs": 0.00047945438869978306,
+          "values": {
+            "jouleon": 0.3173113112285995,
+            "ngspice": 0.31731124162628,
+            "openmodelica": 0.3173112201938348,
+            "julia-mtk": 0.3173112201904262
+          }
+        },
+        {
+          "probe": "v_10",
+          "t_s": 0.001,
+          "reference": 0.4794543886997831,
+          "allowed_abs": 0.00047945438869978306,
+          "values": {
+            "jouleon": 0.47945442990946946,
+            "ngspice": 0.479454434,
+            "openmodelica": 0.4794543887004346,
+            "julia-mtk": 0.4794543886997817
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "v_5 at 0.5 ms",
+          "probe": "v_5",
+          "kind": "value",
+          "t": 0.0005,
+          "expected": 0.6169648954184233,
+          "tol_abs": 0.001,
+          "source": "Exact solution of C dv/dt = -T v/R + e_1 V/R (T = tridiag(-1, 2, -1), open end) by eigen-decomposition, v(t) = V (1 - exp(-T t/RC) 1) (references.rc_ladder; independent of every simulator). The step has diffused sqrt(t/RC) = 7 sections by 0.5 ms; for N >= 100 the far end is not reached, so the value is the same for every N from 100 up (N = 10 reflects at its open end). Tolerance 1e-3 V = the case tolerance on a 1 V step.",
+          "values": {
+            "jouleon": 0.6169650354384354,
+            "ngspice": 0.61696497755988,
+            "openmodelica": 0.6169648954232806,
+            "julia-mtk": 0.6169648954184187
+          }
+        },
+        {
+          "name": "v_1 at t_stop",
+          "probe": "v_1",
+          "kind": "value",
+          "t": 0.001,
+          "expected": 0.9436163366560552,
+          "tol_abs": 0.001,
+          "source": "As above for the first node (v_1 = 0.9436 V at 1 ms for N >= 100): the source resistor R1 charges C1 and the rest of the ladder in parallel.",
+          "values": {
+            "jouleon": 0.943616344374494,
+            "ngspice": 0.943616345,
+            "openmodelica": 0.9436163366561758,
+            "julia-mtk": 0.9436163366560546
+          }
+        }
+      ]
+    },
+    {
+      "id": "rc-ladder-1000",
+      "description": "Scaling benchmark: RC ladder with N sections (R = 10 Ohm, C = 1 uF each) driven by a 1 V step; 2N + 1 elements, N + 1 nodes. Same 1000 steps (t_stop = 1 ms, dt_max = 1 us) for every N, so the run time shows how the solver scales with the circuit size; N = 10 000 (20 001 elements) is a heavy case, run only when named (--cases rc-ladder-10000) or with --heavy. Reference: exact eigen-decomposition of the ladder (the step reaches only about 10 sections in 1 ms, so a ladder cut at 240 sections is the same to 1e-15).",
+      "purpose": "performance",
+      "size": 2001,
+      "reference": "analytic",
+      "tolerance": 0.001,
+      "probes": [
+        "v_1",
+        "v_5",
+        "v_10"
+      ],
+      "tools": {
+        "jouleon": {
+          "version": "2.16.0",
+          "error": null,
+          "errors": {
+            "v_1": 2.234457945676917e-07,
+            "v_5": 5.994356155926429e-07,
+            "v_10": 3.981783450372723e-07
+          },
+          "timings": {
+            "total_wall_s": 0.15480100700006005,
+            "solve_s": 0.146181444
+          },
+          "stats": {
+            "steps_accepted": 1059,
+            "steps_rejected": 12,
+            "points": 1060,
+            "factorizations": 12,
+            "linear_solves": 1974,
+            "matrix_dim": 1002,
+            "nnz_lu": 4005,
+            "steps_sdirk": 180
+          }
+        },
+        "ngspice": {
+          "version": "42",
+          "error": null,
+          "errors": {
+            "v_1": 1.372923966150046e-05,
+            "v_5": 6.294124753062604e-06,
+            "v_10": 3.1629400359467252e-06
+          },
+          "timings": {
+            "total_wall_s": 0.18530829699989226,
+            "solve_s": 0.168
+          },
+          "stats": {
+            "time_points": 1125,
+            "newton_iterations": 2248
+          }
+        },
+        "openmodelica": {
+          "version": "v1.28.0-dev.beta.1.19+ge970447.cmake",
+          "error": null,
+          "errors": {
+            "v_1": 1.9467866849314614e-05,
+            "v_5": 3.647840558944549e-07,
+            "v_10": 5.056855440935402e-08
+          },
+          "timings": {
+            "build_s": 31.329028606000065,
+            "total_wall_s": 32.12947715699988,
+            "run_wall_s": 0.8004485509998176,
+            "solve_s": 0.0215738
+          },
+          "stats": {
+            "steps": 1023,
+            "rhs_evaluations": 1037,
+            "jacobian_evaluations": 12
+          }
+        }
+      },
+      "checkpoints": [
+        {
+          "probe": "v_1",
+          "t_s": 0.00017,
+          "reference": 0.8636698275379272,
+          "allowed_abs": 0.0009436163366560559,
+          "values": {
+            "jouleon": 0.8636700383850293,
+            "ngspice": 0.86367011163492,
+            "openmodelica": 0.863669826529925
+          }
+        },
+        {
+          "probe": "v_1",
+          "t_s": 0.00025,
+          "reference": 0.8874452494596503,
+          "allowed_abs": 0.0009436163366560559,
+          "values": {
+            "jouleon": 0.8874453932752888,
+            "ngspice": 0.8874453715538401,
+            "openmodelica": 0.887445249312377
+          }
+        },
+        {
+          "probe": "v_1",
+          "t_s": 0.0005,
+          "reference": 0.9203114676757731,
+          "allowed_abs": 0.0009436163366560559,
+          "values": {
+            "jouleon": 0.9203115052167995,
+            "ngspice": 0.9203114919598,
+            "openmodelica": 0.9203114676734503
+          }
+        },
+        {
+          "probe": "v_1",
+          "t_s": 0.001,
+          "reference": 0.9436163366560558,
+          "allowed_abs": 0.0009436163366560559,
+          "values": {
+            "jouleon": 0.943616344374494,
+            "ngspice": 0.943616345,
+            "openmodelica": 0.9436163366563243
+          }
+        },
+        {
+          "probe": "v_5",
+          "t_s": 0.0002,
+          "reference": 0.42901702457997815,
+          "allowed_abs": 0.0007236252412875862,
+          "values": {
+            "jouleon": 0.4290174583467201,
+            "ngspice": 0.42901732551466004,
+            "openmodelica": 0.4290170239687683
+          }
+        },
+        {
+          "probe": "v_5",
+          "t_s": 0.00025,
+          "reference": 0.4793176474818803,
+          "allowed_abs": 0.0007236252412875862,
+          "values": {
+            "jouleon": 0.4793180352101524,
+            "ngspice": 0.47931790060921997,
+            "openmodelica": 0.4793176472190268
+          }
+        },
+        {
+          "probe": "v_5",
+          "t_s": 0.0005,
+          "reference": 0.6169648954184244,
+          "allowed_abs": 0.0007236252412875862,
+          "values": {
+            "jouleon": 0.6169650354384354,
+            "ngspice": 0.61696497755988,
+            "openmodelica": 0.6169648954133246
+          }
+        },
+        {
+          "probe": "v_5",
+          "t_s": 0.001,
+          "reference": 0.7236252412875862,
+          "allowed_abs": 0.0007236252412875862,
+          "values": {
+            "jouleon": 0.7236252747330545,
+            "ngspice": 0.723625278,
+            "openmodelica": 0.7236252412888364
+          }
+        },
+        {
+          "probe": "v_10",
+          "t_s": 0.00016500000000000003,
+          "reference": 0.08250848398149069,
+          "allowed_abs": 0.00047945438869979564,
+          "values": {
+            "jouleon": 0.08250829307313567,
+            "ngspice": 0.08250789281053604,
+            "openmodelica": 0.08250848513535497
+          }
+        },
+        {
+          "probe": "v_10",
+          "t_s": 0.00025,
+          "reference": 0.15764873970151705,
+          "allowed_abs": 0.00047945438869979564,
+          "values": {
+            "jouleon": 0.1576487007861259,
+            "ngspice": 0.15764851486412,
+            "openmodelica": 0.1576487399287093
+          }
+        },
+        {
+          "probe": "v_10",
+          "t_s": 0.0005,
+          "reference": 0.31731122019043334,
+          "allowed_abs": 0.00047945438869979564,
+          "values": {
+            "jouleon": 0.3173113112285995,
+            "ngspice": 0.31731124162628,
+            "openmodelica": 0.3173112201986675
+          }
+        },
+        {
+          "probe": "v_10",
+          "t_s": 0.001,
+          "reference": 0.4794543886997956,
+          "allowed_abs": 0.00047945438869979564,
+          "values": {
+            "jouleon": 0.47945442990946946,
+            "ngspice": 0.479454434,
+            "openmodelica": 0.4794543887017404
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "v_5 at 0.5 ms",
+          "probe": "v_5",
+          "kind": "value",
+          "t": 0.0005,
+          "expected": 0.6169648954184244,
+          "tol_abs": 0.001,
+          "source": "Exact solution of C dv/dt = -T v/R + e_1 V/R (T = tridiag(-1, 2, -1), open end) by eigen-decomposition, v(t) = V (1 - exp(-T t/RC) 1) (references.rc_ladder; independent of every simulator). The step has diffused sqrt(t/RC) = 7 sections by 0.5 ms; for N >= 100 the far end is not reached, so the value is the same for every N from 100 up (N = 10 reflects at its open end). Tolerance 1e-3 V = the case tolerance on a 1 V step.",
+          "values": {
+            "jouleon": 0.6169650354384354,
+            "ngspice": 0.61696497755988,
+            "openmodelica": 0.6169648954133246
+          }
+        },
+        {
+          "name": "v_1 at t_stop",
+          "probe": "v_1",
+          "kind": "value",
+          "t": 0.001,
+          "expected": 0.9436163366560558,
+          "tol_abs": 0.001,
+          "source": "As above for the first node (v_1 = 0.9436 V at 1 ms for N >= 100): the source resistor R1 charges C1 and the rest of the ladder in parallel.",
+          "values": {
+            "jouleon": 0.943616344374494,
+            "ngspice": 0.943616345,
+            "openmodelica": 0.9436163366563243
+          }
+        }
+      ]
+    },
+    {
+      "id": "rc-step",
+      "description": "RC charging: 10 V DC source switched on at t = 0 into R = 1 kOhm and C = 1 uF (tau = 1 ms). Closed form v_c = V (1 - exp(-t/tau)), i_r = V/R exp(-t/tau).",
+      "purpose": "accuracy",
+      "size": 3,
+      "reference": "analytic",
+      "tolerance": 0.001,
+      "probes": [
+        "v_c",
+        "i_r"
+      ],
+      "tools": {
+        "jouleon": {
+          "version": "2.16.0",
+          "error": null,
+          "errors": {
+            "v_c": 2.819146380177253e-06,
+            "i_r": 2.800151121260322e-06
+          },
+          "timings": {
+            "total_wall_s": 0.0022945289999825036,
+            "solve_s": 0.000367393
+          },
+          "stats": {
+            "steps_accepted": 501,
+            "steps_rejected": 1,
+            "points": 502,
+            "factorizations": 7,
+            "linear_solves": 555,
+            "matrix_dim": 3,
+            "nnz_lu": 9,
+            "steps_sdirk": 10
+          }
+        },
+        "ngspice": {
+          "version": "42",
+          "error": null,
+          "errors": {
+            "v_c": 3.6389810978893822e-06,
+            "i_r": 3.65085583000427e-06
+          },
+          "timings": {
+            "total_wall_s": 0.008184496000012587,
+            "solve_s": 0.001
+          },
+          "stats": {
+            "time_points": 515,
+            "newton_iterations": 1028
+          }
+        },
+        "openmodelica": {
+          "version": "v1.28.0-dev.beta.1.19+ge970447.cmake",
+          "error": null,
+          "errors": {
+            "v_c": 5.112147856461929e-08,
+            "i_r": 5.0777024772352686e-08
+          },
+          "timings": {
+            "build_s": 2.618484983000144,
+            "total_wall_s": 2.6249359540001933,
+            "run_wall_s": 0.0064509710000493214,
+            "solve_s": 0.000518726
+          },
+          "stats": {
+            "steps": 520,
+            "rhs_evaluations": 525,
+            "jacobian_evaluations": 17
+          }
+        },
+        "julia-mtk": {
+          "version": "Julia 1.13.4, MTK 10.32.1, OrdinaryDiffEq 6.111.0",
+          "error": null,
+          "errors": {
+            "v_c": 3.3979733592594703e-15,
+            "i_r": 3.4328551286322284e-15
+          },
+          "timings": {
+            "total_wall_s": 44.793878568999844,
+            "load_s": 17.882027864456177,
+            "build_s": 9.322950498,
+            "setup_s": 7.16203545,
+            "first_solve_s": 8.007391217,
+            "solve_s": 0.001044092
+          },
+          "stats": {
+            "states": 1,
+            "steps": 501,
+            "rejected": 0
+          }
+        }
+      },
+      "checkpoints": [
+        {
+          "probe": "v_c",
+          "t_s": 0.00109,
+          "reference": 6.637835062932666,
+          "allowed_abs": 0.009932620530009146,
+          "values": {
+            "jouleon": 6.637863064443879,
+            "ngspice": 6.637852224957,
+            "openmodelica": 6.637835118271071,
+            "julia-mtk": 6.637835062932683
+          }
+        },
+        {
+          "probe": "v_c",
+          "t_s": 0.00125,
+          "reference": 7.1349520313980985,
+          "allowed_abs": 0.009932620530009146,
+          "values": {
+            "jouleon": 7.134979712798859,
+            "ngspice": 7.134970478091041,
+            "openmodelica": 7.134952078535999,
+            "julia-mtk": 7.134952031398116
+          }
+        },
+        {
+          "probe": "v_c",
+          "t_s": 0.0025,
+          "reference": 9.179150013761012,
+          "allowed_abs": 0.009932620530009146,
+          "values": {
+            "jouleon": 9.179166495136926,
+            "ngspice": 9.17916385342408,
+            "openmodelica": 9.179150027225115,
+            "julia-mtk": 9.179150013761022
+          }
+        },
+        {
+          "probe": "v_c",
+          "t_s": 0.005,
+          "reference": 9.932620530009146,
+          "allowed_abs": 0.009932620530009146,
+          "values": {
+            "jouleon": 9.93262328597628,
+            "ngspice": 9.93262332,
+            "openmodelica": 9.932620531107592,
+            "julia-mtk": 9.93262053000918
+          }
+        },
+        {
+          "probe": "i_r",
+          "t_s": 0.00109,
+          "reference": 0.0033621649370673334,
+          "allowed_abs": 1e-05,
+          "values": {
+            "jouleon": 0.003362136935556121,
+            "ngspice": 0.0033621477750429996,
+            "openmodelica": 0.003362164881728929,
+            "julia-mtk": 0.003362164937067317
+          }
+        },
+        {
+          "probe": "i_r",
+          "t_s": 0.00125,
+          "reference": 0.002865047968601901,
+          "allowed_abs": 1e-05,
+          "values": {
+            "jouleon": 0.002865020287201141,
+            "ngspice": 0.00286502952190896,
+            "openmodelica": 0.002865047921464001,
+            "julia-mtk": 0.0028650479686018835
+          }
+        },
+        {
+          "probe": "i_r",
+          "t_s": 0.0025,
+          "reference": 0.0008208499862389881,
+          "allowed_abs": 1e-05,
+          "values": {
+            "jouleon": 0.0008208335048630737,
+            "ngspice": 0.0008208361499233441,
+            "openmodelica": 0.0008208499727748855,
+            "julia-mtk": 0.0008208499862389775
+          }
+        },
+        {
+          "probe": "i_r",
+          "t_s": 0.005,
+          "reference": 6.737946999085467e-05,
+          "allowed_abs": 1e-05,
+          "values": {
+            "jouleon": 6.737671402371959e-05,
+            "ngspice": 6.7376678e-05,
+            "openmodelica": 6.73794688924083e-05,
+            "julia-mtk": 6.737946999082034e-05
+          }
+        }
+      ],
+      "checks": []
+    },
+    {
+      "id": "rlc-ringdown",
+      "description": "Series RLC ring-down: C = 1 uF precharged to 10 V discharges through R = 2 Ohm and L = 100 uH. alpha = R/(2L) = 1e4 1/s, omega_d = sqrt(1/(LC) - alpha^2) = 99498.744 rad/s. Closed form v_c = V0 exp(-alpha t)(cos(omega_d t) + alpha/omega_d sin(omega_d t)), i_l = V0/(L omega_d) exp(-alpha t) sin(omega_d t).",
+      "purpose": "accuracy",
+      "size": 3,
+      "reference": "analytic",
+      "tolerance": 0.001,
+      "probes": [
+        "v_c",
+        "i_l"
+      ],
+      "tools": {
+        "jouleon": {
+          "version": "2.16.0",
+          "error": null,
+          "errors": {
+            "v_c": 3.044940517571426e-05,
+            "i_l": 3.5240599655707707e-05
+          },
+          "timings": {
+            "total_wall_s": 0.0037695720000101574,
+            "solve_s": 0.001601229
+          },
+          "stats": {
+            "steps_accepted": 3001,
+            "steps_rejected": 1,
+            "points": 3002,
+            "factorizations": 7,
+            "linear_solves": 3055,
+            "matrix_dim": 3,
+            "nnz_lu": 9,
+            "steps_sdirk": 10
+          }
+        },
+        "ngspice": {
+          "version": "42",
+          "error": null,
+          "errors": {
+            "v_c": 3.052402776983567e-05,
+            "i_l": 3.5477280557944884e-05
+          },
+          "timings": {
+            "total_wall_s": 0.0191967079999813,
+            "solve_s": 0.01
+          },
+          "stats": {
+            "time_points": 3012,
+            "newton_iterations": 6022
+          }
+        },
+        "openmodelica": {
+          "version": "v1.28.0-dev.beta.1.19+ge970447.cmake",
+          "error": null,
+          "errors": {
+            "v_c": 1.2627974518508723e-06,
+            "i_l": 1.5324636028809456e-06
+          },
+          "timings": {
+            "build_s": 2.62798756899997,
+            "total_wall_s": 2.636896970999942,
+            "run_wall_s": 0.008909401999972033,
+            "solve_s": 0.00142132
+          },
+          "stats": {
+            "steps": 3013,
+            "rhs_evaluations": 3094,
+            "jacobian_evaluations": 14
+          }
+        },
+        "julia-mtk": {
+          "version": "Julia 1.13.4, MTK 10.32.1, OrdinaryDiffEq 6.111.0",
+          "error": null,
+          "errors": {
+            "v_c": 4.100331185696859e-14,
+            "i_l": 4.76811640423076e-14
+          },
+          "timings": {
+            "total_wall_s": 51.331342234999966,
+            "load_s": 17.663569927215576,
+            "build_s": 8.842704758,
+            "setup_s": 11.377664349,
+            "first_solve_s": 11.198987439,
+            "solve_s": 0.005079733
+          },
+          "stats": {
+            "states": 2,
+            "steps": 3002,
+            "rejected": 0
+          }
+        }
+      },
+      "checkpoints": [
+        {
+          "probe": "v_c",
+          "t_s": 7.5e-05,
+          "reference": 2.2415776597799755,
+          "allowed_abs": 0.01,
+          "values": {
+            "jouleon": 2.241865444105449,
+            "ngspice": 2.2418501950000027,
+            "openmodelica": 2.241584419567626,
+            "julia-mtk": 2.241577659780193
+          }
+        },
+        {
+          "probe": "v_c",
+          "t_s": 0.0001085,
+          "reference": -1.0040139797374186,
+          "allowed_abs": 0.01,
+          "values": {
+            "jouleon": -1.0043184737891757,
+            "ngspice": -1.0043159990000001,
+            "openmodelica": -1.004018869705695,
+            "julia-mtk": -1.0040139797377854
+          }
+        },
+        {
+          "probe": "v_c",
+          "t_s": 0.00015,
+          "reference": -1.4230938140166025,
+          "allowed_abs": 0.01,
+          "values": {
+            "jouleon": -1.4229404500327367,
+            "ngspice": -1.4229168049999978,
+            "openmodelica": -1.423092041713556,
+            "julia-mtk": -1.4230938140163154
+          }
+        },
+        {
+          "probe": "v_c",
+          "t_s": 0.0003,
+          "reference": -0.04780050367630923,
+          "allowed_abs": 0.01,
+          "values": {
+            "jouleon": -0.04792261479334232,
+            "ngspice": -0.0479229263,
+            "openmodelica": -0.04780116398094991,
+            "julia-mtk": -0.04780050367653377
+          }
+        },
+        {
+          "probe": "i_l",
+          "t_s": 7.5e-05,
+          "reference": 0.43881213001682967,
+          "allowed_abs": 0.0008623926470853034,
+          "values": {
+            "jouleon": 0.4388094630928575,
+            "ngspice": 0.4388032959999999,
+            "openmodelica": 0.4388120732667412,
+            "julia-mtk": 0.4388121300168224
+          }
+        },
+        {
+          "probe": "i_l",
+          "t_s": 9.2e-05,
+          "reference": 0.10717794161877396,
+          "allowed_abs": 0.0008623926470853034,
+          "values": {
+            "jouleon": 0.10720833285279592,
+            "ngspice": 0.107208195,
+            "openmodelica": 0.10717851955056926,
+            "julia-mtk": 0.10717794161880581
+          }
+        },
+        {
+          "probe": "i_l",
+          "t_s": 0.00015,
+          "reference": 0.15821507640725688,
+          "allowed_abs": 0.0008623926470853034,
+          "values": {
+            "jouleon": 0.15823975537075258,
+            "ngspice": 0.15823824500000022,
+            "openmodelica": 0.158215363523099,
+            "julia-mtk": 0.15821507640728885
+          }
+        },
+        {
+          "probe": "i_l",
+          "t_s": 0.0003,
+          "reference": -0.050037381384377105,
+          "allowed_abs": 0.0008623926470853034,
+          "values": {
+            "jouleon": -0.05004112498354454,
+            "ngspice": -0.0500411003,
+            "openmodelica": -0.05003740245788592,
+            "julia-mtk": -0.05003738138437946
+          }
+        }
+      ],
+      "checks": []
+    },
+    {
+      "id": "sync-buck",
+      "description": "Synchronous buck start-up, 48 V to about 12 V: two PWM switches (200 kHz, D = 0.25, complementary low side, R_on = 10 mOhm, R_off = 1 MOhm, no dead time), L = 22 uH, C = 100 uF, R_load = 0.6 Ohm, all states zero at t = 0. No closed form for the start-up: reference is the median of the other simulators (consensus).",
+      "purpose": "accuracy",
+      "size": 6,
+      "reference": "consensus",
+      "tolerance": 0.01,
+      "probes": [
+        "v_out",
+        "i_l"
+      ],
+      "tools": {
+        "jouleon": {
+          "version": "2.16.0",
+          "error": null,
+          "errors": {
+            "v_out": 1.6328130812553786e-05,
+            "i_l": 1.684600775300562e-05
+          },
+          "timings": {
+            "total_wall_s": 0.028638185999852794,
+            "solve_s": 0.021846299
+          },
+          "stats": {
+            "steps_accepted": 20421,
+            "steps_rejected": 1,
+            "points": 21221,
+            "factorizations": 29,
+            "linear_solves": 22824,
+            "matrix_dim": 7,
+            "nnz_lu": 49,
+            "steps_sdirk": 0
+          }
+        },
+        "ngspice": {
+          "version": "42",
+          "error": null,
+          "errors": {
+            "v_out": 3.2655256583027386e-05,
+            "i_l": 3.3639583365395176e-05
+          },
+          "timings": {
+            "total_wall_s": 0.16642731899992214,
+            "solve_s": 0.128
+          },
+          "stats": {
+            "time_points": 35721,
+            "newton_iterations": 72916
+          }
+        },
+        "openmodelica": {
+          "version": "v1.28.0-dev.beta.1.19+ge970447.cmake",
+          "error": null,
+          "errors": {
+            "v_out": 1.6328011556664588e-05,
+            "i_l": 1.6800027615006553e-05
+          },
+          "timings": {
+            "build_s": 2.7182933690000937,
+            "total_wall_s": 2.8318651710001177,
+            "run_wall_s": 0.11357180200002404,
+            "solve_s": 0.0758658
+          },
+          "stats": {
+            "steps": 29988,
+            "rhs_evaluations": 31435,
+            "jacobian_evaluations": 10788
+          }
+        },
+        "julia-mtk": {
+          "version": "",
+          "error": "julia --project=/home/runner/work/Jouleon/Jouleon/benchmarks/xsim/julia case.jl exited 1\n\nERROR: LoadError: solve failed: Unstable\nStacktrace:\n [1] error(s::String)\n   @ Base ./error.jl:44\n [2] top-level scope\n   @ ~/work/Jouleon/Jouleon/xsim-results/work/sync-buck/julia-mtk/case.jl:38\n [3] include(mod::Module, _path::String)\n   @ Base ./Base.jl:309\n [4] exec_options(opts::Base.JLOptions)\n   @ Base ./client.jl:344\n [5] _start()\n   @ Base ./client.jl:577\nin expression starting at /home/runner/work/Jouleon/Jouleon/xsim-results/work/sync-buck/julia-mtk/case.jl:38\n",
+          "errors": {},
+          "timings": {},
+          "stats": {}
+        }
+      },
+      "checkpoints": [
+        {
+          "probe": "v_out",
+          "t_s": 0.00013639999999999998,
+          "reference": 14.476703968968899,
+          "allowed_abs": 0.14827473180536543,
+          "values": {
+            "jouleon": 14.476710145387274,
+            "ngspice": 14.476703762496,
+            "openmodelica": 14.476703968968899
+          }
+        },
+        {
+          "probe": "v_out",
+          "t_s": 0.0005,
+          "reference": 11.973893030166789,
+          "allowed_abs": 0.14827473180536543,
+          "values": {
+            "jouleon": 11.973894312116276,
+            "ngspice": 11.9738832,
+            "openmodelica": 11.973893030166789
+          }
+        },
+        {
+          "probe": "v_out",
+          "t_s": 0.001,
+          "reference": 11.796816781537515,
+          "allowed_abs": 0.14827473180536543,
+          "values": {
+            "jouleon": 11.796816781537515,
+            "ngspice": 11.7971975,
+            "openmodelica": 11.796816434238513
+          }
+        },
+        {
+          "probe": "v_out",
+          "t_s": 0.002,
+          "reference": 11.798948787386108,
+          "allowed_abs": 0.14827473180536543,
+          "values": {
+            "jouleon": 11.798948787386108,
+            "ngspice": 11.7990029,
+            "openmodelica": 11.79894859066427
+          }
+        },
+        {
+          "probe": "i_l",
+          "t_s": 0.0002519,
+          "reference": 17.60882941306982,
+          "allowed_abs": 0.31411227794990926,
+          "values": {
+            "jouleon": 17.608819680899064,
+            "ngspice": 17.608835610744013,
+            "openmodelica": 17.60882941306982
+          }
+        },
+        {
+          "probe": "i_l",
+          "t_s": 0.0005,
+          "reference": 18.76966880195562,
+          "allowed_abs": 0.31411227794990926,
+          "values": {
+            "jouleon": 18.769668687413823,
+            "ngspice": 18.7697935,
+            "openmodelica": 18.76966880195562
+          }
+        },
+        {
+          "probe": "i_l",
+          "t_s": 0.001,
+          "reference": 18.64997187494134,
+          "allowed_abs": 0.31411227794990926,
+          "values": {
+            "jouleon": 18.64997187494134,
+            "ngspice": 18.6503749,
+            "openmodelica": 18.649971569318055
+          }
+        },
+        {
+          "probe": "i_l",
+          "t_s": 0.002,
+          "reference": 18.64941987061417,
+          "allowed_abs": 0.31411227794990926,
+          "values": {
+            "jouleon": 18.64941987061417,
+            "ngspice": 18.649429,
+            "openmodelica": 18.64941984865594
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "V_out average in steady state",
+          "probe": "v_out",
+          "kind": "mean",
+          "t_from": 0.0015,
+          "t_to": 0.002,
+          "expected": 11.80327868852459,
+          "tol_abs": 0.02,
+          "source": "Averaged switch node: V_sw = D*V_in - I_L*R_on (each switch carries I_L while on), V_out = V_sw (ideal L), I_L = V_out/R_load -> V_out = D*V_in*R_load/(R_load + R_on) = 0.25*48*0.6/0.61 V. Start-up transient decays with alpha = 1/(2 R_load C) = 8333 1/s (e^-12 after 1.5 ms); tol covers the sampled output ripple dV = dI/(8 f C) = 13 mV.",
+          "values": {
+            "jouleon": 11.803276538029468,
+            "ngspice": 11.803352437738097,
+            "openmodelica": 11.803276213892891
+          }
+        },
+        {
+          "name": "Peak-to-peak inductor ripple in steady state",
+          "probe": "i_l",
+          "kind": "peak_to_peak",
+          "t_from": 0.0015,
+          "t_to": 0.002,
+          "expected": 2.0566,
+          "tol_abs": 0.05,
+          "source": "dI_L = (V_in - V_out) D T / L = (48 - 11.803) * 0.25 * 5e-6 / 22e-6 = 2.0566 A. The 0.1 us grid hits the valley (t = kT) but not the peak (t = kT + D T = kT + 1.25 us): the nearest sample (1.3 us) is 0.05 us x 0.54 A/us = 0.027 A below it; tol covers this and the on-resistance drop in the slopes (about 0.5 %).",
+          "values": {
+            "jouleon": 2.018593066302074,
+            "ngspice": 2.0186988957781615,
+            "openmodelica": 2.0185933289186195
+          }
+        }
+      ]
+    },
+    {
+      "id": "transformer-4w",
+      "description": "Four-winding transformer driven by a 20 V, 20 kHz cosine (sine with phase 90 deg, so the magnetizing flux starts without offset) on winding 1 (N1 = 20 turns, L_m = 200 uH referred to winding 1, leakage 2 uH, R = 50 mOhm) with three loaded secondaries (N = 40, 10, 5 turns, leakage n^2 * 2 uH, R = 200, 20, 10 mOhm; loads 100, 5, 1 Ohm to ground). Linear, so the steady state has a closed form (phasors); all states zero at t = 0. Covers 2 to 4 windings with winding resistance in the translators; the waveforms are compared by consensus.",
+      "purpose": "accuracy",
+      "size": 8,
+      "reference": "consensus",
+      "tolerance": 0.01,
+      "probes": [
+        "v_s2",
+        "v_s3",
+        "v_s4",
+        "i_p"
+      ],
+      "tools": {
+        "jouleon": {
+          "version": "2.16.0",
+          "error": null,
+          "errors": {
+            "v_s2": 3.8282520799774634e-07,
+            "v_s3": 3.3131362271679573e-07,
+            "v_s4": 3.3321841965673995e-07,
+            "i_p": 2.602950994909246e-05
+          },
+          "timings": {
+            "total_wall_s": 0.009908906999953615,
+            "solve_s": 0.007042494
+          },
+          "stats": {
+            "steps_accepted": 2123,
+            "steps_rejected": 40,
+            "points": 2124,
+            "factorizations": 18,
+            "linear_solves": 12976,
+            "matrix_dim": 9,
+            "nnz_lu": 38,
+            "steps_sdirk": 2162
+          }
+        },
+        "ngspice": {
+          "version": "42",
+          "error": null,
+          "errors": {
+            "v_s2": 0.0004567207154630705,
+            "v_s3": 0.0004566633288348685,
+            "v_s4": 0.00045656404596287463,
+            "i_p": 0.0005101804525628726
+          },
+          "timings": {
+            "total_wall_s": 0.012336033000110547,
+            "solve_s": 0.004
+          },
+          "stats": {
+            "time_points": 1088,
+            "newton_iterations": 2174
+          }
+        },
+        "openmodelica": {
+          "version": "v1.28.0-dev.beta.1.19+ge970447.cmake",
+          "error": null,
+          "errors": {
+            "v_s2": 1.1575922300858584e-06,
+            "v_s3": 1.154218468958045e-06,
+            "v_s4": 1.2402195774058363e-06,
+            "i_p": 2.6029512375540505e-05
+          },
+          "timings": {
+            "build_s": 2.688530460000038,
+            "total_wall_s": 2.7007476020000922,
+            "run_wall_s": 0.012217142000054082,
+            "solve_s": 0.00280982
+          },
+          "stats": {
+            "steps": 942,
+            "rhs_evaluations": 1070,
+            "jacobian_evaluations": 22
+          }
+        },
+        "julia-mtk": {
+          "version": "Julia 1.13.4, MTK 10.32.1, OrdinaryDiffEq 6.111.0",
+          "error": null,
+          "errors": {
+            "v_s2": 3.8282527770154124e-07,
+            "v_s3": 4.076644805466545e-07,
+            "v_s4": 5.565050484904062e-07,
+            "i_p": 2.612124469088613e-05
+          },
+          "timings": {
+            "total_wall_s": 67.28774184999997,
+            "load_s": 17.834930896759033,
+            "build_s": 10.581155551,
+            "setup_s": 17.950822813,
+            "first_solve_s": 18.366326988,
+            "solve_s": 0.003521964
+          },
+          "stats": {
+            "states": 7,
+            "steps": 875,
+            "rejected": 30
+          }
+        }
+      },
+      "checkpoints": [
+        {
+          "probe": "v_s2",
+          "t_s": 2e-06,
+          "reference": 38.10718539234317,
+          "allowed_abs": 0.39179011272632963,
+          "values": {
+            "jouleon": 38.107196329062425,
+            "ngspice": 38.10401959340044,
+            "openmodelica": 38.10718413961943,
+            "julia-mtk": 38.1071866450669
+          }
+        },
+        {
+          "probe": "v_s2",
+          "t_s": 9.999999999999999e-05,
+          "reference": 39.14462336711328,
+          "allowed_abs": 0.39179011272632963,
+          "values": {
+            "jouleon": 39.14462031074188,
+            "ngspice": 39.14376497623425,
+            "openmodelica": 39.14462642348468,
+            "julia-mtk": 39.1446273975174
+          }
+        },
+        {
+          "probe": "v_s2",
+          "t_s": 0.00019999999999999998,
+          "reference": 39.14461869650076,
+          "allowed_abs": 0.39179011272632963,
+          "values": {
+            "jouleon": 39.14461682196552,
+            "ngspice": 39.14385390360648,
+            "openmodelica": 39.144620571036,
+            "julia-mtk": 39.14462384521454
+          }
+        },
+        {
+          "probe": "v_s2",
+          "t_s": 0.0004,
+          "reference": 39.14461088459426,
+          "allowed_abs": 0.39179011272632963,
+          "values": {
+            "jouleon": 39.14461173486292,
+            "ngspice": 39.1445979,
+            "openmodelica": 39.14461003432559,
+            "julia-mtk": 39.14461704386036
+          }
+        },
+        {
+          "probe": "v_s3",
+          "t_s": 2e-06,
+          "reference": 9.508420700345532,
+          "allowed_abs": 0.09775361465036887,
+          "values": {
+            "jouleon": 9.508422926726077,
+            "ngspice": 9.507619885175876,
+            "openmodelica": 9.50842112290685,
+            "julia-mtk": 9.508420277784216
+          }
+        },
+        {
+          "probe": "v_s3",
+          "t_s": 9.999999999999999e-05,
+          "reference": 9.765257073799546,
+          "allowed_abs": 0.09775361465036887,
+          "values": {
+            "jouleon": 9.765256704345397,
+            "ngspice": 9.76504227108759,
+            "openmodelica": 9.765257443253697,
+            "julia-mtk": 9.765257687590722
+          }
+        },
+        {
+          "probe": "v_s3",
+          "t_s": 0.00019999999999999998,
+          "reference": 9.765255916642337,
+          "allowed_abs": 0.09775361465036887,
+          "values": {
+            "jouleon": 9.765255833880998,
+            "ngspice": 9.765064458383694,
+            "openmodelica": 9.765255999403676,
+            "julia-mtk": 9.76525680127833
+          }
+        },
+        {
+          "probe": "v_s3",
+          "t_s": 0.0004,
+          "reference": 9.765253823019663,
+          "allowed_abs": 0.09775361465036887,
+          "values": {
+            "jouleon": 9.7652542859182,
+            "ngspice": 9.76525005,
+            "openmodelica": 9.765253360121127,
+            "julia-mtk": 9.765255103195486
+          }
+        },
+        {
+          "probe": "v_s4",
+          "t_s": 2e-06,
+          "reference": 4.725863741566139,
+          "allowed_abs": 0.04858636477687609,
+          "values": {
+            "jouleon": 4.725864826636114,
+            "ngspice": 4.72545838165416,
+            "openmodelica": 4.725864110477068,
+            "julia-mtk": 4.725863372655208
+          }
+        },
+        {
+          "probe": "v_s4",
+          "t_s": 9.999999999999999e-05,
+          "reference": 4.852688069684772,
+          "allowed_abs": 0.04858636477687609,
+          "values": {
+            "jouleon": 4.852688020280978,
+            "ngspice": 4.852581011845746,
+            "openmodelica": 4.852688119088566,
+            "julia-mtk": 4.852688241700046
+          }
+        },
+        {
+          "probe": "v_s4",
+          "t_s": 0.00019999999999999998,
+          "reference": 4.852687500601943,
+          "allowed_abs": 0.04858636477687609,
+          "values": {
+            "jouleon": 4.8526875876307285,
+            "ngspice": 4.852592028601123,
+            "openmodelica": 4.8526874135731575,
+            "julia-mtk": 4.852687801174357
+          }
+        },
+        {
+          "probe": "v_s4",
+          "t_s": 0.0004,
+          "reference": 4.852686413543758,
+          "allowed_abs": 0.04858636477687609,
+          "values": {
+            "jouleon": 4.852686733275122,
+            "ngspice": 4.85268426,
+            "openmodelica": 4.852686093812394,
+            "julia-mtk": 4.852686956561608
+          }
+        },
+        {
+          "probe": "i_p",
+          "t_s": 9.999999999999999e-05,
+          "reference": 2.9434882621770475,
+          "allowed_abs": 0.030881221835915237,
+          "values": {
+            "jouleon": 2.9434881159140316,
+            "ngspice": 2.943453949530089,
+            "openmodelica": 2.943495677392723,
+            "julia-mtk": 2.943488408440064
+          }
+        },
+        {
+          "probe": "i_p",
+          "t_s": 0.00019999999999999998,
+          "reference": 2.9435242094599277,
+          "allowed_abs": 0.030881221835915237,
+          "values": {
+            "jouleon": 2.943524065602694,
+            "ngspice": 2.94349582486224,
+            "openmodelica": 2.9435656316388403,
+            "julia-mtk": 2.943524353317162
+          }
+        },
+        {
+          "probe": "i_p",
+          "t_s": 0.000374,
+          "reference": -2.807182009888304,
+          "allowed_abs": 0.030881221835915237,
+          "values": {
+            "jouleon": -2.807222201043728,
+            "ngspice": -2.8068102601176803,
+            "openmodelica": -2.80714181873288,
+            "julia-mtk": -2.807222484324313
+          }
+        },
+        {
+          "probe": "i_p",
+          "t_s": 0.0004,
+          "reference": 2.9436071950896756,
+          "allowed_abs": 0.030881221835915237,
+          "values": {
+            "jouleon": 2.9435934088371973,
+            "ngspice": 2.94362074,
+            "openmodelica": 2.943665461984913,
+            "julia-mtk": 2.943593650179351
+          }
+        }
+      ],
+      "checks": [
+        {
+          "name": "Winding 2 voltage amplitude",
+          "probe": "v_s2",
+          "kind": "max",
+          "t_from": 0.0003,
+          "t_to": 0.0004,
+          "expected": 39.1848,
+          "tol_abs": 0.03,
+          "source": "Linear steady state by phasors (independent of every simulator): with the inductance matrix L = L_m n n^T + diag(L_sigma) of the kernel's T model, n = N_k/N_1 = (1, 2, 0.5, 0.25), L_m = 200 uH, L_sigma = (2, 8, 0.5, 0.125) uH, winding resistances (0.05, 0.2, 0.02, 0.01) Ohm and loads (-, 100, 5, 1) Ohm (v_k = -R_Lk i_k), the winding currents solve (diag(R_w + R_L) + j w L) I = V e_1 at w = 2 pi 20 kHz, V = 20 V; the drive is a cosine, so the magnetizing current has no DC offset (a sine start would leave a decay with L_m/R_1 = 4 ms); the start-up of the loaded windings (tau about 30 us) has decayed by 300 us. |V_2| = |R_L2 I_2| = 39.185 V (turns ratio 2 would give 40 V; the winding and leakage drops take 2 %). The sampled maximum on the 0.5 us grid (100 points per period) is at most 0.05 % low.",
+          "values": {
+            "jouleon": 39.178998966696234,
+            "ngspice": 39.17759579933344,
+            "openmodelica": 39.17900510906357,
+            "julia-mtk": 39.1790060199296
+          }
+        },
+        {
+          "name": "Winding 3 voltage amplitude",
+          "probe": "v_s3",
+          "kind": "max",
+          "t_from": 0.0003,
+          "t_to": 0.0004,
+          "expected": 9.7764,
+          "tol_abs": 0.01,
+          "source": "Linear steady state by phasors (independent of every simulator): with the inductance matrix L = L_m n n^T + diag(L_sigma) of the kernel's T model, n = N_k/N_1 = (1, 2, 0.5, 0.25), L_m = 200 uH, L_sigma = (2, 8, 0.5, 0.125) uH, winding resistances (0.05, 0.2, 0.02, 0.01) Ohm and loads (-, 100, 5, 1) Ohm (v_k = -R_Lk i_k), the winding currents solve (diag(R_w + R_L) + j w L) I = V e_1 at w = 2 pi 20 kHz, V = 20 V; the drive is a cosine, so the magnetizing current has no DC offset (a sine start would leave a decay with L_m/R_1 = 4 ms); the start-up of the loaded windings (tau about 30 us) has decayed by 300 us. |V_3| = |R_L3 I_3| = 9.776 V (turns ratio 0.5 would give 10 V).",
+          "values": {
+            "jouleon": 9.77535878746476,
+            "ngspice": 9.775007800336692,
+            "openmodelica": 9.775359633006385,
+            "julia-mtk": 9.775359761225804
+          }
+        },
+        {
+          "name": "Winding 4 voltage amplitude",
+          "probe": "v_s4",
+          "kind": "max",
+          "t_from": 0.0003,
+          "t_to": 0.0004,
+          "expected": 4.859,
+          "tol_abs": 0.005,
+          "source": "Linear steady state by phasors (independent of every simulator): with the inductance matrix L = L_m n n^T + diag(L_sigma) of the kernel's T model, n = N_k/N_1 = (1, 2, 0.5, 0.25), L_m = 200 uH, L_sigma = (2, 8, 0.5, 0.125) uH, winding resistances (0.05, 0.2, 0.02, 0.01) Ohm and loads (-, 100, 5, 1) Ohm (v_k = -R_Lk i_k), the winding currents solve (diag(R_w + R_L) + j w L) I = V e_1 at w = 2 pi 20 kHz, V = 20 V; the drive is a cosine, so the magnetizing current has no DC offset (a sine start would leave a decay with L_m/R_1 = 4 ms); the start-up of the loaded windings (tau about 30 us) has decayed by 300 us. |V_4| = |R_L4 I_4| = 4.859 V (turns ratio 0.25 would give 5 V).",
+          "values": {
+            "jouleon": 4.858635280680273,
+            "ngspice": 4.8584604901460615,
+            "openmodelica": 4.858635501966345,
+            "julia-mtk": 4.858635496814353
+          }
+        },
+        {
+          "name": "Primary current amplitude",
+          "probe": "i_p",
+          "kind": "max",
+          "t_from": 0.0003,
+          "t_to": 0.0004,
+          "expected": 3.0868,
+          "tol_abs": 0.005,
+          "source": "Linear steady state by phasors (independent of every simulator): with the inductance matrix L = L_m n n^T + diag(L_sigma) of the kernel's T model, n = N_k/N_1 = (1, 2, 0.5, 0.25), L_m = 200 uH, L_sigma = (2, 8, 0.5, 0.125) uH, winding resistances (0.05, 0.2, 0.02, 0.01) Ohm and loads (-, 100, 5, 1) Ohm (v_k = -R_Lk i_k), the winding currents solve (diag(R_w + R_L) + j w L) I = V e_1 at w = 2 pi 20 kHz, V = 20 V; the drive is a cosine, so the magnetizing current has no DC offset (a sine start would leave a decay with L_m/R_1 = 4 ms); the start-up of the loaded windings (tau about 30 us) has decayed by 300 us. |I_1| = 3.0868 A.",
+          "values": {
+            "jouleon": 3.0852224892516023,
+            "ngspice": 3.0849622529364837,
+            "openmodelica": 3.085296623057652,
+            "julia-mtk": 3.085222775385358
+          }
+        }
+      ]
+    }
+  ]
+}
