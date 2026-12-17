@@ -158,7 +158,7 @@ V23-VER-02 part 2; interface in
 | ○ `field2d/microstrip-c` | F4 planar | C' and Z0 within 2 % of Hammerstad–Jensen for 0.1 ≤ w/h ≤ 10 | approximation formula |
 | ○ `field2d/two-conductor-cmatrix` | F4 | Maxwell C matrix symmetric, diagonal > 0, off-diagonal < 0, row sums ≥ 0 | properties |
 | ○ `field2d/coax-l` | F2 planar | L' = μ0/(2π)·ln(b/a) + μ0/(8π) (solid inner conductor, DC) | closed form |
-| ○ `field2d/toroid-l` | F2 axisymmetric | Rectangular core: L = μ·N²·h/(2π)·ln(r2/r1) | closed form |
+| ✓ `field2d/toroid-l` | F2 planar (top view, `toroid_top_view`) | Rectangular core: L = μ·N²·h/(2π)·ln(r2/r1); a toroid winding carries poloidal current and B_φ, which the axisymmetric A_φ formulation cannot represent, so the case uses the planar top view with l_z = h (see the case README) | closed form |
 | ○ `field2d/round-wire-skin` | F3 planar | Z'(ω) = k/(2π·a·σ) · J0(k·a)/J1(k·a), k = (1 − j)/δ; limits R_ac/R_dc ≈ 1 + (a/δ)⁴/48 (low f) and ≈ a/(2δ) + 1/4 (high f) | Bessel solution |
 | ○ `field2d/slot-conductor` | F3 planar | Single conductor in a slot: R_ac/R_dc = ξ·(sinh 2ξ + sin 2ξ)/(cosh 2ξ − cos 2ξ), ξ = h/δ | closed form |
 | ○ `field2d/dc-limit` | F3 vs. F2 | F3 at ω → 0 equals F2 (L) and F1 (R) | consistency |
@@ -175,6 +175,8 @@ V23-VER-02 part 2; interface in
 | ✓ `field2d/f5-round-wire-sine-vs-bessel(-x5)` | F5 planar | Round wire, sine at a/δ = 2 and 5, fundamental of the last period: ωL' vs. Z'(jω) 2 %; R' and mean loss vs. the Bessel solution at the BE frequency s_h = (1 − e^(−jωh))/h 1 % (R' vs. Re Z'(jω) needs Richardson in h) | Bessel solution |
 | ✓ `field2d/custom-coax-l` | F2 planar (custom model) | Coax from three nested circles: L' and R'_dc vs. closed form, 0.5 % | closed form |
 | ✓ `field2d/custom-coax-c` | F4 planar (custom model) | Coax from three nested circles: C' = 2πε/ln(b/a), 0.5 % | closed form |
+| ✓ `field2d/axisym-pot-core-gapped`, `axisym-pot-core-gapped-mu100` | F2 axisymmetric (custom model) | Pot core with a 0.5 mm gap in the centre leg (μ_r 10⁴ and 100, B_r ≠ 0 in the core, fringing): L within 1.5 % (P1 at h = 0.2 mm is 0.7 % / 0.5 % low, singular gap edges) | reference solver: independent finite volumes in ψ, block-direct, Richardson in h (`axisym_fd.py`) |
+| ✓ `field2d/custom-multi-shape-conductor-rdc` | F2 planar (custom model) | One solid conductor made of two touching rectangles = one rectangle: R'_dc = 1/(σ·S), 1e-6 | closed form |
 
 Material constants for all cases: μ0 = 4π·10⁻⁷ H/m (use the CODATA value 1.25663706212e-6 and
 say which one), ε0 = 8.8541878128e-12 F/m, copper σ20 = 5.8e7 S/m unless the case states otherwise.

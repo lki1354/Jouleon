@@ -1,0 +1,93 @@
+{
+  "id": "field2d/custom-multi-shape-conductor-rdc",
+  "description": "Free geometry (issue #293): one solid copper conductor made of two touching rectangles 2 mm × 1 mm and 2 mm × 1 mm (together 4 mm × 1 mm) in an air box with A = 0, f = 0: R' = 1/(σ·S) with S = 4 mm² (the area of one 4 mm × 1 mm rectangle), 1e-6 (P1 is exact for uniform J).",
+  "source": "closed form (rectangle area), oracle.py",
+  "status": "active",
+  "tool": "field2d_extract_rl",
+  "input": {
+    "template": "custom",
+    "frequencies": [
+      0.0
+    ],
+    "model": {
+      "version": 1,
+      "model_kind": {
+        "kind": "planar",
+        "length_z": 1.0
+      },
+      "materials": [
+        {
+          "name": "copper",
+          "sigma": 58000000.0
+        },
+        {
+          "name": "air"
+        }
+      ],
+      "shapes": [
+        {
+          "name": "box",
+          "material": "air",
+          "type": "rectangle",
+          "x0": -0.01,
+          "y0": -0.01,
+          "x1": 0.014,
+          "y1": 0.011
+        },
+        {
+          "name": "left",
+          "material": "copper",
+          "type": "rectangle",
+          "x0": 0.0,
+          "y0": 0.0,
+          "x1": 0.002,
+          "y1": 0.001
+        },
+        {
+          "name": "right",
+          "material": "copper",
+          "type": "rectangle",
+          "x0": 0.002,
+          "y0": 0.0,
+          "x1": 0.004,
+          "y1": 0.001
+        }
+      ],
+      "boundary_conditions": [
+        {
+          "name": "wall",
+          "on": {
+            "shape": "box"
+          },
+          "condition": {
+            "type": "dirichlet",
+            "value": 0.0
+          }
+        }
+      ],
+      "conductors": [
+        {
+          "name": "bar",
+          "coil": "bar",
+          "shapes": [
+            "left",
+            "right"
+          ],
+          "direction": "positive",
+          "kind": "solid"
+        }
+      ],
+      "mesh": {
+        "fineness": 0.3
+      }
+    }
+  },
+  "expected": [
+    {
+      "path": "/results/0/r_ohm_per_m",
+      "value": 0.004310344827586207,
+      "rel_tol": 1e-06
+    }
+  ],
+  "slow": false
+}
